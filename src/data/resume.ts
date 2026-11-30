@@ -12,7 +12,7 @@ export const profile = {
 	github: "https://github.com/Kamrulhasan12345",
 	linkedin: "https://linkedin.com/in/kamrulhasan12345",
 	orcid: "https://orcid.org/0009-0005-3843-6832",
-	availability: "Open to internships and research roles",
+	availability: "Open to part-time and research roles",
 	timezone: "UTC+6",
 	intro: "I'm a full-stack software engineer at Version3.ai. Outside work, I run AI models on small hardware, from microcontrollers to phones.",
 	proof: "My latest project, LITTLETai, beats llama.cpp's defaults on a budget Android phone: up to 2.6× faster text generation with up to 3.3× less energy.",
