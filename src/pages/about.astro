@@ -29,8 +29,18 @@ import Base from "@/layouts/Base.astro";
 			experience.map((e) => (
 				<>
 					<h3>
-						{e.role}, {e.org} <span class="muted when">· {e.when}</span>
+						{e.titles ? e.org : `${e.role}, ${e.org}`} <span class="muted when">· {e.when}</span>
 					</h3>
+					{e.titles && (
+						<p>
+							{e.titles.map((t) => (
+								<>
+									<strong>{t.role}</strong>{" "}<span class="muted">· {t.when}</span>
+									<br />
+								</>
+							))}
+						</p>
+					)}
 					{e.orgNote && <p class="muted">{e.orgNote}</p>}
 					<ul class="points">
 						{e.points.map((pt) => (

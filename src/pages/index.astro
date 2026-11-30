@@ -31,7 +31,8 @@ const person = {
 	<div class="container">
 		<section class="hero" aria-label="Introduction">
 			<p class="role">{profile.role}</p>
-			<p>{profile.intro} {profile.proof}</p>
+			<p>{profile.intro}</p>
+			<p>{profile.proof}</p>
 			<p class="muted">{profile.availability} · {profile.location} ({profile.timezone})</p>
 			<p class="links">
 				Find me on <a href={profile.github} aria-label="GitHub" title="GitHub"><Icon name="github" /></a>,
@@ -47,7 +48,21 @@ const person = {
 			{
 				experience.map((e) => (
 					<li>
-						<strong>{e.role}</strong>, {e.org} <span class="muted">· {e.when}</span>
+						{e.titles ? (
+							<>
+								<strong>{e.org}</strong>{" "}<span class="muted">· {e.when}</span>
+								{e.titles.map((t) => (
+									<>
+										<br />
+										{t.role}{" "}<span class="muted">· {t.when}</span>
+									</>
+								))}
+							</>
+						) : (
+							<>
+								<strong>{e.role}</strong>, {e.org}{" "}<span class="muted">· {e.when}</span>
+							</>
+						)}
 						<br />
 						{e.points[0]}
 					</li>
@@ -70,9 +85,15 @@ const person = {
 		</ul>
 		<p><a href="/projects/">All {projects.length} projects →</a></p>
 
-		<h2>Now</h2>
+		<h2>Currently building</h2>
 		<ul>
-			{about.now.map((n) => <li>{n}</li>)}
+			{
+				about.now.map((n) => (
+					<li>
+						<strong>{n.title}:</strong> {n.text}
+					</li>
+				))
+			}
 		</ul>
 
 		{

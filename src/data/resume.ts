@@ -14,8 +14,8 @@ export const profile = {
 	orcid: "https://orcid.org/0009-0005-3843-6832",
 	availability: "Open to internships and research roles",
 	timezone: "UTC+6",
-	intro: "I run AI models on small hardware, from microcontrollers to phones, and I build backends as an intern at Version3.ai.",
-	proof: "My latest project, LITTLETai, makes llama.cpp generate text up to 2.6× faster on a budget Android phone, using up to 3.3× less energy.",
+	intro: "I'm a full-stack software engineer at Version3.ai. Outside work, I run AI models on small hardware, from microcontrollers to phones.",
+	proof: "My latest project, LITTLETai, beats llama.cpp's defaults on a budget Android phone: up to 2.6× faster text generation with up to 3.3× less energy.",
 };
 
 export const about = {
@@ -36,15 +36,23 @@ export const about = {
 			text: "Reverse engineering (see the crackme write-ups) and CPU profiling with simpleperf and Perfetto. Embedded work on the ESP32, including running AI models on it.",
 		},
 	],
-	now: ["Building a small LLM inference engine of my own (early stage)", "Working on an AI inference engine for the ESP32"],
+	now: [
+		{ title: "LLM inference engine", text: "A small engine of my own, still at an early stage." },
+		{ title: "AI on the ESP32", text: "An inference engine for running AI models on the microcontroller." },
+	],
 };
 
 export const experience = [
 	{
-		role: "Backend Developer Intern",
+		role: "Full-Stack Software Engineer",
 		org: "Version3.ai",
 		orgNote: "Conversational-commerce AI for online stores",
 		when: "Jun 2026 — Present",
+		// newest first; `role` above stays the current title
+		titles: [
+			{ role: "Full-Stack Software Engineer", when: "Nov 2026 — Present" },
+			{ role: "Backend Developer Intern", when: "Jun — Oct 2026" },
+		],
 		// site version stays general; no employer internals here or in the resume
 		points: [
 			"Building backend services and the WooCommerce and Shopify store integrations.",
