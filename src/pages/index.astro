@@ -48,23 +48,15 @@ const person = {
 			{
 				experience.map((e) => (
 					<li>
-						{e.titles ? (
-							<>
-								<strong>{e.org}</strong>{" "}<span class="muted">· {e.when}</span>
-								{e.titles.map((t) => (
-									<>
-										<br />
-										{t.role}{" "}<span class="muted">· {t.when}</span>
-									</>
-								))}
-							</>
-						) : (
-							<>
-								<strong>{e.role}</strong>, {e.org}{" "}<span class="muted">· {e.when}</span>
-							</>
-						)}
+						<strong>{e.role}</strong>, {e.org}{" "}<span class="muted">· {e.titles?.[0].when ?? e.when}</span>
 						<br />
 						{e.points[0]}
+						{e.titles?.slice(1).map((t) => (
+							<>
+								<br />
+								<span class="muted">Previously {t.role} · {t.when}</span>
+							</>
+						))}
 					</li>
 				))
 			}
